@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Boss Suddenly Confessed to Me - Chapter 46 | Serafina Translates</title>
+    <style>
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #0a0a0f;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 21, 48, 0.8) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(44, 23, 44, 0.6) 0%, transparent 20%);
+            color: #e6d8c9;
+            line-height: 1.8;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            background-color: #1a1622;
+            border: 1px solid #3d2b4a;
+            border-radius: 5px;
+            box-shadow: 
+                0 0 30px rgba(123, 97, 255, 0.1),
+                0 0 60px rgba(76, 0, 130, 0.05),
+                inset 0 0 20px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Table of Contents */
+        .toc-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(26, 22, 34, 0.95);
+            border: 1px solid #4a3660;
+            border-radius: 10px;
+            padding: 15px;
+            width: 220px;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .toc-sidebar h3 {
+            color: #d4b483;
+            margin-top: 0;
+            font-size: 1.1em;
+        }
+        
+        .toc-sidebar a {
+            color: #b8a6c9;
+            text-decoration: none;
+            display: block;
+            padding: 5px 10px;
+            margin: 3px 0;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        
+        .toc-sidebar a:hover {
+            background: #3d2b4a;
+            color: #e6d8c9;
+        }
+        
+        .toc-toggle {
+            position: fixed;
+            left: 20px;
+            top: 100px;
+            background: #4a3660;
+            color: #e6d8c9;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 1001;
+            font-size: 18px;
+        }
+        
+        /* Progress bar */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #2d1b3d;
+            z-index: 9999;
+        }
+        
+        .reading-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #8a6d8a, #b8a6c9);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #4a3660;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+            color: #d4b483;
+            font-size: 2.2em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .chapter-info {
+            color: #b8a6c9;
+            font-style: italic;
+            margin: 10px 0 30px 0;
+        }
+        
+        .chapter-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 32, 56, 0.5);
+            border-radius: 8px;
+            border-left: 4px solid #8a6d8a;
+        }
+        
+        .word-count {
+            color: #b8a6c9;
+            font-size: 0.9em;
+        }
+        
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #4a3660;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-button {
+            color: #c9b4d4;
+            text-decoration: none;
+            padding: 12px 25px;
+            border: 1px solid #5d4a6d;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-button:hover {
+            background-color: #3d2b4a;
+            color: #e6d8c9;
+            border-color: #8a6d8a;
+        }
+        
+        .home-link {
+            display: inline-block;
+            margin: 10px 15px 20px 0;
+            color: #8a6d8a;
+            text-decoration: none;
+            padding: 8px 20px;
+            border: 1px solid #4a3660;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .home-link:hover {
+            color: #c9b4d4;
+            border-color: #8a6d8a;
+            background: rgba(61, 43, 74, 0.3);
+        }
+        
+        .content {
+            font-size: 1.1em;
+            text-align: justify;
+        }
+        
+        .content p {
+            margin-bottom: 25px;
+            text-indent: 2em;
+        }
+        
+        /* For scene breaks */
+        .scene-break {
+            text-align: center;
+            margin: 40px 0;
+            color: #8a6d8a;
+            letter-spacing: 5px;
+            font-size: 1.2em;
+        }
+        
+        /* For italics and emphasis */
+        .content em {
+            font-style: italic;
+            color: #d4b483;
+        }
+        
+        .content strong {
+            color: #c9b4d4;
+        }
+        
+        /* Section headings for TOC */
+        .section-heading {
+            color: #d4b483;
+            border-bottom: 1px solid #4a3660;
+            padding-bottom: 5px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 1100px) {
+            .toc-sidebar {
+                display: none !important;
+            }
+            
+            .toc-toggle {
+                display: none;
+            }
+            
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .chapter-nav {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress">
+        <div class="reading-progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Table of Contents Toggle -->
+    <button class="toc-toggle" onclick="toggleTOC()">📑</button>
+    
+    <!-- Table of Contents Sidebar -->
+    <div class="toc-sidebar" id="tocSidebar">
+        <h3>Chapter Navigation</h3>
+        <a href="#start">Beginning</a>
+        <a href="#section1">Section 1</a>
+        <a href="#section2">Section 2</a>
+        <a href="#section3">Section 3</a>
+        <a href="#end">End of Chapter</a>
+        <hr style="border-color: #4a3660; margin: 10px 0;">
+        <a href="index.html">📚 All Chapters</a>
+        <a href="chapter-45.html">← Chapter 45</a>
+        <a href="chapter-47.html">Chapter 47 →</a>
+    </div>
+    
+    <div class="container">
+        <!-- Navigation Links -->
+        <div>
+            <a href="index.html" class="home-link">📚 Chapter List</a>
+            <a href="../../index.html" class="home-link">🏰 Library</a>
+            <button class="home-link" onclick="toggleTOC()" style="cursor:pointer;">📑 Quick Nav</button>
+        </div>
+        
+        <header>
+            <h1>My Boss Suddenly Confessed to Me</h1>
+            <div class="chapter-info">
+                Chapter 46: The Catalyst
+            </div>
+            
+            <div class="chapter-meta">
+                <div>
+                    <strong>Reading time:</strong> ~10 minutes<br>
+                    <span class="word-count"><strong>Words:</strong> <span id="wordCount">0</span></span>
+                </div>
+                <div style="text-align: right;">
+                    <div><strong>Previous:</strong> <a href="chapter-45.html" style="color:#b8a6c9;">Chapter 45</a></div>
+                    <div><strong>Next:</strong> <a href="chapter-47.html" style="color:#b8a6c9;">Chapter 47</a></div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="content">
+            <!-- PASTE YOUR TRANSLATION STARTING HERE -->
+            <!-- ADD id="start" to first paragraph -->
+<p>Her words were tinged with laughter, but on the other hand, there also seemed to be a slightly reproachful feeling.</p>
+<p><em>&lsquo;Implying I should know without being told... she must have quite the high self-esteem.&rsquo;</em></p>
+<p>Is she the boss bastard's fiancée? I racked my brain.</p>
+<p>To my knowledge, the original work didn&lsquo;t feature the obsession-tycoon&rsquo;s fiancée. Moreover, one of the reasons the boss bastard had burst in and gotten annoyed seeing me was probably because he suspected I might be a new aide from a matchmaking session his grandmother forced on him.</p>
+<p>I don&lsquo;t know if it&rsquo;s because I refused the chairman's scouting or if he really got a fiancée during the three months I was gone, but up until now, I had never acted as a bridge for him to meet Omegas as he might have expected.</p>
+<p>&ldquo;I apologize. I haven&lsquo;t been in this position long, so I hadn&rsquo;t yet identified who you might be, Ms. Jane.&rdquo;</p>
+<p>&ldquo;Oh my, I&lsquo;m not trying to blame you, Manager. It&rsquo;s possible. I just wanted to introduce myself.&rdquo;</p>
+<p>She paused for a beat, then continued.</p>
+<p>&ldquo;I'm an Omega.&rdquo;</p>
+<p>&ldquo;Ah, yes, I see.&rdquo; So, her identity indeed seemed to be the boss bastard's fiancée or something equivalent.</p>
+<p><em>&lsquo;Then why did they let the tycoon spend his rut cycle alone that time?&rsquo;</em></p>
+<p>Thinking that, I remembered the sigh the boss bastard had let out earlier.</p>
+<p><em>&lsquo;An unwanted engagement? But would the obsession-tycoon really have any reason to forcibly continue an unwanted engagement?&rsquo;</em></p>
+<p>My head started to spin needlessly. Judging by how the boss bastard, despite making a sour face, readily let this Omega person into his office, it didn't seem hostile either.</p>
+<p><em>&lsquo;Eh. Whatever, he&rsquo;ll handle it himself.'</em></p>
+<p>Thinking that, I returned to my office. At the office entrance stood Assistant Manager Heo, whose eyes seemed somewhat unfocused.</p>
+<p>&ldquo;Assistant Manager Heo, what are you doing?&rdquo;</p>
+<p>&ldquo;When an Alpha comes down, I watch from a distance if I can.&rdquo;</p>
+<p>&ldquo;An Alpha? Who came?&rdquo;</p>
+<p>&ldquo;Ah, you&lsquo;re a Beta, right Manager? The lady you escorted. She&rsquo;s an Alpha, isn't she?&rdquo;</p>
+<p>What?</p>
+<p>&ldquo;Excuse me? She said she was an Omega?&rdquo;</p>
+<p>&ldquo;Huh?&rdquo; Assistant Manager Heo turned to look at me with a face full of laughter.</p>
+<p>&ldquo;Manager, maybe you misheard? It&lsquo;s obvious at a glance she&rsquo;s an Alpha, and her pheromones are Alpha too?&rdquo;</p>
+<p>&ldquo;Ah, is that so?&rdquo; I couldn&lsquo;t have misheard. I&rsquo;m not an Omega like Assistant Manager Heo, nor am I a severely hypersensitive Alpha like the boss bastard, but precisely because of that, I'm not swayed by pheromones that charm people, and my hearing is normal.</p>
+<p><em>&lsquo;She clearly said she was an Omega.&rsquo;</em></p>
+<p>A female Alpha? And a female Alpha pretending to be an Omega?</p>
+<p>It was a bit bewildering, but if that's the case, then I could understand why the tycoon spent his rut alone and why he accepted Jane so readily.</p>
+<p><em>&lsquo;Because she&rsquo;s an Alpha. They couldn&lsquo;t spend the rut together. The boss bastard. Is he sparing his fiancée?&rsquo;</em></p>
+<p>This wasn't in the original work either. Of course, whether this suddenly appearing character Jane is an Alpha, or a Beta or Omega, had nothing to do with me. But the fact that she was a major character not in the original made me a little uneasy.</p>
+<p>However, that was just a fleeting thought. Soon, I changed my mind.</p>
+<p><em>&lsquo;Let well enough alone.&rsquo;</em></p>
+<p>Even if it&lsquo;s not the original flower shop owner, if this guy, destined to rot as a corporate tycoon, finds love like this, isn&rsquo;t that a wonderful thing in itself? And if what the boss bastard found is normal love, then maybe I wouldn't have to live like a slave as in the original, would I? Furthermore, the flower shop owner would also find a more normal happiness.</p>
+<p>Whether she&lsquo;s an Alpha or an Omega, as long as I&rsquo;m happy, it's fine. Finishing that thought, my heart felt much lighter.</p>
+<p>So, when the boss bastard asked me to come to his office for a moment, I could face them with a heart that was not just light, but almost joyful.</p>
+<p>&ldquo;You're Manager Jung Jooheon, right?&rdquo; The female Alpha who claimed to be an Omega scrutinized my face intently and then grinned.</p>
+<p>&ldquo;Yes, that's correct.&rdquo;</p>
+<p>&ldquo;Do you believe me now? We're dating.&rdquo;</p>
+<p>&ldquo;Yes, my apologies for not recognizing you earlier.&rdquo;</p>
+<p>&ldquo;You….&rdquo; The female Alpha kept her bright smile, and the boss bastard started to say something but then put his hand to his temple, muttering &lsquo;I&rsquo;m going crazy'. While doing so, he looked at me with a terrifying gaze.</p>
+<p>What is it. Did this Alpha woman report to the boss bastard about my initial inadequate response?</p>
+<p>I felt a bit wronged. Understandably so, because in the original, not a single lover or casual partner of the boss bastard ever appeared. I too hadn&lsquo;t thought someone with severe mysophobia and who couldn&rsquo;t stand pheromones would have a lover.</p>
+<p>&ldquo;How is it?&rdquo; Jane abruptly threw out a question.</p>
+<p>&ldquo;Huh?&rdquo;</p>
+<p>&ldquo;Don't we look good together?&rdquo;</p>
+<p>&ldquo;Of course! Absolutely!&rdquo; With a joyful heart, I gave a firm thumbs up. Jane seemed not to have expected my reaction, letting out a soft &lsquo;pfft&rsquo; laugh, but the boss bastard's face looking at me twisted sourly.</p>
+<p>&ldquo;What is that?&rdquo;</p>
+<p>&ldquo;Ah, it's nothing special. You two look perfect together. Have a beautiful love!&rdquo;</p>
+<p>&ldquo;What?&rdquo; The boss bastard&lsquo;s face soured further, while conversely, the woman named Jane&rsquo;s expression held a subtle hint of laughter.</p>
+<p>And it was then that I heard the boss bastard's chilly voice.</p>
+<p>&ldquo;Stop joking around.&rdquo;</p>
+<p>&ldquo;Huh?&rdquo; What did I do?</p>
+<p>I looked at the boss bastard with a bewildered face, but he wasn&lsquo;t looking at me. Jane, under the boss bastard&rsquo;s sharp gaze, bit her lip, then bowed her head to me. The slow, deliberate grace she had maintained throughout, appearing elegant and lovely, felt like a lie—her demeanor now seeming frank, even a bit crude.</p>
+<p>&ldquo;I'm sorry, Manager Jung. Actually, it was all a joke.&rdquo;</p>
+<p>&ldquo;Huh?&rdquo; What? Am I the only one not understanding the situation right now?</p>
+<p>&ldquo;Actually, I&lsquo;m not dating the Vice President. I&rsquo;m not an Omega, I&lsquo;m an Alpha, and we&rsquo;re just friends meeting after a long time. By any chance, do you remember the person who served as the butler at the Vice President's residence?&rdquo;</p>
+<p>&ldquo;Butler Hwang?&rdquo; The woman nodded.</p>
+<p>&ldquo;Yes, that's my father. Let me introduce myself again. My name is Jane Hwang.&rdquo;</p>
+<div class="scene-break">❖ ❖ ❖</div>
+
+<p>&ldquo;Aigoo, I&lsquo;m exhausted... Wearing heels for the first time in so long, I feel like I&rsquo;m going to get sick...&rdquo; Jane, who had just parted ways and entered the promised location, also known as Dr. Hwang, took off her sunglasses and groaned.</p>
+<p>&ldquo;Hey, Hwang Jane. So, what do you think?&rdquo; Yoon Jaesik asked in an excited voice.</p>
+<p>&ldquo;I told you not to call me by my name like that! Call me Dr. Hwang.&rdquo;</p>
+<p>&ldquo;Why Dr. Hwang when we have perfectly good Korean? Dr. Hwang my foot. Anyway, didn&lsquo;t I tell you that guy spoiled your manners? It&rsquo;s funny how he calls you Dr. Hwang every single time you ask. If your surname is Hwang and your name is Jane, why not call you Hwang Jane?&rdquo; Hwang Jane made a fierce expression but soon seemed resigned, throwing herself onto the sofa.</p>
+<p>&ldquo;Hey, I asked, so what was it like? Does Mr. Jung Jooheon really seem to like that guy?&rdquo; They had already long guessed who the &lsquo;person he knew&rsquo; was, the one he questioned for the first time in his life right after the rut cycle. If even Yoon Jaesik, who only learned about love through visual media, had figured it out, Hwang Jane was no exception.</p>
+<p>&ldquo;What's there to say? So, in your eyes, did that Chief Secretary seem to like my boss?&rdquo; Yoon Jaesik shrugged his shoulders. With his gesture, his sturdy shoulder muscles rippled and moved before settling back.</p>
+<p>&ldquo;Ah, I wouldn&lsquo;t know. But he didn&rsquo;t particularly seem to, yet he was so confident I wondered if he had some basis for belief. And also, you know, love has that spark between the parties involved, right?&rdquo;</p>
+<p>&ldquo;Don't talk nonsense.&rdquo; Hwang Jane, who had been lying face down on the sofa, squirmed and straightened up.</p>
+<p>&ldquo;Hey. You think only the involved parties know if they&lsquo;re in love? That&rsquo;s bullshit. Just by looking at each other, the looks in their eyes are different, the air is different. The whole world knows except the two of them, what do you mean only they know?&rdquo;</p>
+<p>&ldquo;......&rdquo; &ldquo;Actually, just listening was enough to know it wasn&lsquo;t mutual. From the moment he started agonizing over it like that. That secretary guy doesn&rsquo;t have feelings for him.&rdquo;</p>
+<p>&ldquo;What?&rdquo; Yoon Jaesik jumped up and shouted. Then, perhaps surprised by his own voice, he looked around needlessly and sat back down.</p>
+<p>&ldquo;Hey, then if you knew from just listening that it wasn't mutual, then why...&rdquo;</p>
+<p>&ldquo;Then why did I go so far as to pretend to be his lover?&rdquo; Hwang Jane continued, shaking her ankle and kicking off the red heels she was wearing onto the floor.</p>
+<p>&ldquo;Isn't that obvious?&rdquo;</p>
+<p>&ldquo;What is?&rdquo;</p>
+<p>&ldquo;Traditionally, you shouldn&lsquo;t interfere in love, but as a friend, how can I just stand by and watch? He doesn&rsquo;t even know what emotion is causing him all this agony. I went to make him feel jealous so he&lsquo;d become aware of his feelings sooner. With that guy&rsquo;s personality, once he realizes his own feelings, he'll come up with some plan.&rdquo;</p>
+<p>&ldquo;What did you say?&rdquo;</p>
+<p>&ldquo;That friend, Mr. Jung Jooheon or whatever, isn't he a graduate of H University from Korea University? Then that friend will take good care of himself. Whether he skillfully makes excuses to refuse, or persuades well and refuses, or otherwise runs away.&rdquo;</p>
+<p>Why are all the endings on the bad side? Yoon Jaesik muttered.</p>
+<p>&ldquo;Smart people don&lsquo;t need you to worry about them. I&rsquo;m just worried about my friend.&rdquo; &ldquo;...You&lsquo;ve always had a tendency to treat him as if he&rsquo;s some fool who'd fall straight in love if someone is kind to him without expecting anything in return.&rdquo;</p>
+<p>Hwang Jane lay leaning on one arm propped under her head, raising one eyebrow. It was a gesture saying, <em>&lsquo;So, am I wrong?&rsquo;</em></p>
+<p>Actually, Yoon Jaesik also felt a pang because he hadn&lsquo;t exactly never thought that before, but he didn&rsquo;t feel like agreeing with Hwang Jane's words at all. So, thumping his own chest with a fist, he spoke in a confident tone.</p>
+<p>&ldquo;Just wait and see. Jooheon too, that guy too, they&lsquo;re not fools. Maybe they&rsquo;ll become a well-suited pair?&rdquo; Even Yoon Jaesik, speaking like that, actually lacked confidence in the words he'd uttered. Hwang Jane, without retorting, just let out a deep sigh and turned over to lie down. In her eyes, the road ahead looked rough.</p>
+
+            <!-- END OF YOUR TRANSLATION -->
+        </div>
+        
+        <div class="chapter-nav">
+            <a href="chapter-45.html" class="nav-button">
+                <span>←</span> Previous Chapter
+                <small style="font-size:0.8em; color:#8a6d8a;">Chapter 45</small>
+            </a>
+            
+            <a href="index.html" class="nav-button">
+                <span>📚</span> Chapter List
+            </a>
+            
+            <a href="chapter-47.html" class="nav-button">
+                Next Chapter <span>→</span>
+                <small style="font-size:0.8em; color:#8a6d8a;">Chapter 47</small>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Table of Contents
+        function toggleTOC() {
+            const toc = document.getElementById('tocSidebar');
+            toc.style.display = toc.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Reading progress
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+        
+        // Word count
+        function countWords() {
+            const content = document.querySelector('.content');
+            const text = content.textContent || content.innerText;
+            const words = text.trim().split(/\s+/).length;
+            document.getElementById('wordCount').textContent = words;
+            
+            // Calculate reading time (200 words per minute)
+            const readingTime = Math.ceil(words / 200);
+            document.querySelector('.chapter-meta strong').nextSibling.textContent = ` ~${readingTime} minutes`;
+        }
+        
+        // Auto-generate TOC from headings
+        function generateTOC() {
+            const toc = document.getElementById('tocSidebar');
+            const headings = document.querySelectorAll('.section-heading');
+            
+            if (headings.length > 0) {
+                let tocHTML = '<h3>Chapter Sections</h3>';
+                tocHTML += '<a href="#start">Beginning</a>';
+                
+                headings.forEach((heading, index) => {
+                    const id = heading.id || `section${index + 1}`;
+                    heading.id = id;
+                    tocHTML += `<a href="#${id}">${heading.textContent}</a>`;
+                });
+                
+                tocHTML += '<a href="#end">End of Chapter</a>';
+                tocHTML += '<hr style="border-color: #4a3660; margin: 10px 0;">';
+                tocHTML += '<a href="index.html">📚 All Chapters</a>';
+                tocHTML += '<a href="chapter-45.html">← Chapter 47</a>';
+                tocHTML += '<a href="chapter-45.html">Chapter 47 →</a>';
+                
+                toc.innerHTML = tocHTML;
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            countWords();
+            generateTOC();
+        });
+    </script>
+</body>
+</html>
