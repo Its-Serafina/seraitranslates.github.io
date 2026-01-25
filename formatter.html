@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Chapter Formatter | Serafina Translates</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0a0a0f;
+            color: #e6d8c9;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #d4b483;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #b8a6c9;
+            margin-bottom: 30px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 70vh;
+            margin-bottom: 30px;
+        }
+        .box {
+            background: #1a1622;
+            border: 2px solid #4a3660;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        .box h3 {
+            margin-top: 0;
+            color: #c9b4d4;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4a3660;
+        }
+        textarea {
+            flex: 1;
+            width: 100%;
+            background: transparent;
+            color: #e6d8c9;
+            border: none;
+            resize: none;
+            font-size: 16px;
+            line-height: 1.8;
+            font-family: 'Courier New', monospace;
+            padding: 10px;
+        }
+        textarea:focus {
+            outline: none;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        button {
+            background: #4a3660;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        button:hover {
+            background: #5d4a6d;
+            transform: translateY(-2px);
+        }
+        #convertBtn {
+            background: #6a0dad;
+        }
+        #copyBtn {
+            background: #2d1b3d;
+        }
+        .instructions {
+            background: #2d1b3d;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid #8a6d8a;
+        }
+        .instructions h3 {
+            color: #d4b483;
+            margin-top: 0;
+        }
+        .output {
+            background: #1a1622;
+            padding: 15px;
+            border-radius: 5px;
+            border: 2px solid #8a6d8a;
+            overflow-y: auto;
+            flex: 1;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .example {
+            background: rgba(138, 109, 138, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #b8a6c9;
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background: rgba(0, 255, 0, 0.1);
+            color: #90ee90;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>⚡ Chapter Formatter</h1>
+    <p class="subtitle">Paste plain text → Get perfect HTML for your novel chapters</p>
+    
+    <div class="container">
+        <div class="box">
+            <h3>📝 INPUT: Paste Your Chapter Text</h3>
+            <textarea id="inputText" placeholder="Paste your chapter here...
+
+Example:
+
+The office was silent.
+Too silent for a Monday morning.
+
+Alex sighed deeply.
+'Where is everyone?' he whispered to himself.
+
+***
+
+Suddenly, the phone rang.
+He jumped in his seat.
+
+*This can't be good,* he thought.
+**Not today.**">Paste your chapter text here...
+
+Example:
+
+The office was silent.
+Too silent for a Monday morning.
+
+Alex sighed deeply.
+'Where is everyone?' he whispered to himself.
+
+***
+
+Suddenly, the phone rang.
+He jumped in his seat.
+
+*This can't be good,* he thought.
+**Not today.**</textarea>
+        </div>
+        
+        <div class="box">
+            <h3>✨ OUTPUT: Formatted HTML</h3>
+            <div class="output" id="output">Click "Convert to HTML" first</div>
+        </div>
+    </div>
+    
+    <div class="buttons">
+        <button id="convertBtn" onclick="convertText()">
+            <span>🔄</span> Convert to HTML
+        </button>
+        <button id="copyBtn" onclick="copyToClipboard()">
+            <span>📋</span> Copy HTML
+        </button>
+        <button onclick="clearAll()">
+            <span>🗑️</span> Clear All
+        </button>
+        <button onclick="testExample()">
+            <span>🎪</span> Load Example
+        </button>
+    </div>
+    
+    <div id="status" class="status"></div>
+    
+    <div class="instructions">
+        <h3>📚 How to Use This Tool:</h3>
+        <ol>
+            <li><strong>Paste</strong> your translated chapter in the left box</li>
+            <li><strong>Click "Convert to HTML"</strong> - formats everything automatically</li>
+            <li><strong>Click "Copy HTML"</strong> - copies to clipboard</li>
+            <li><strong>Go to GitHub</strong>, edit your chapter file</li>
+            <li><strong>Replace content</strong> between &lt;div class="content"&gt; tags</li>
+            <li><strong>Save!</strong> Your chapter is ready</li>
+        </ol>
+        
+        <h3>🎪 Formatting Tips:</h3>
+        <div class="example">
+# Scene breaks: Use *** on its own line
+***
+
+# Italics: *italic text* becomes <em>italic text</em>
+*This is italic*
+
+# Bold: **bold text** becomes <strong>bold text</strong>
+**This is bold**
+
+# Quotes: "quotes" automatically become fancy quotes
+She said, "Hello there."
+
+# Just write normally - each line becomes a paragraph!
+        </div>
+        
+        <h3>🚀 Quick Workflow:</h3>
+        <p>1. Translate in Word/Google Docs → 2. Paste here → 3. Convert → 4. Copy → 5. Paste into chapter-45.html → 6. Done!</p>
+    </div>
+
+    <script>
+        function convertText() {
+            const input = document.getElementById('inputText').value;
+            const lines = input.split('\n');
+            let output = '';
+            let inParagraph = false;
+            
+            for (let line of lines) {
+                line = line.trim();
+                
+                // Skip empty lines
+                if (line === '') {
+                    if (inParagraph) {
+                        output += '</p>\n';
+                        inParagraph = false;
+                    }
+                    continue;
+                }
+                
+                // Check for scene breaks
+                if (line === '***' || line === '---' || line === '—-') {
+                    if (inParagraph) {
+                        output += '</p>\n';
+                        inParagraph = false;
+                    }
+                    output += '<div class="scene-break">❖ ❖ ❖</div>\n\n';
+                    continue;
+                }
+                
+                // Format text
+                let formattedLine = line;
+                
+                // Handle *italics*
+                formattedLine = formattedLine.replace(/\*(.*?)\*/g, '<em>$1</em>');
+                
+                // Handle **bold**
+                formattedLine = formattedLine.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                
+                // Handle smart quotes
+                formattedLine = formattedLine.replace(/"([^"]*)"/g, '&ldquo;$1&rdquo;');
+                formattedLine = formattedLine.replace(/'([^']*)'/g, '&lsquo;$1&rsquo;');
+                
+                // Start or continue paragraph
+                if (!inParagraph) {
+                    output += `<p>${formattedLine}`;
+                    inParagraph = true;
+                } else {
+                    output += ' ' + formattedLine;
+                }
+            }
+            
+            // Close last paragraph if open
+            if (inParagraph) {
+                output += '</p>\n';
+            }
+            
+            // Display output
+            document.getElementById('output').textContent = output;
+            
+            // Show success message
+            showStatus('✅ HTML generated! Now click "Copy HTML"', 'success');
+        }
+        
+        function copyToClipboard() {
+            const outputText = document.getElementById('output').textContent;
+            
+            if (!outputText || outputText === 'Click "Convert to HTML" first') {
+                showStatus('❌ Please convert text first!', 'error');
+                return;
+            }
+            
+            navigator.clipboard.writeText(outputText).then(() => {
+                showStatus('✅ HTML copied to clipboard! Ready to paste into your chapter file.', 'success');
+            }).catch(err => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = outputText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showStatus('✅ HTML copied! (using fallback method)', 'success');
+            });
+        }
+        
+        function clearAll() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('output').textContent = 'Click "Convert to HTML" first';
+            showStatus('Cleared!', 'success');
+        }
+        
+        function testExample() {
+            const exampleText = `The confession email stared back at me.
+
+I read it three times. Four. Five.
+
+*Is this really from Mr. Thorne?* I wondered.
+
+**The CEO of the company.**
+
+My hands trembled slightly.
+
+***
+
+"Ms. Elara?" A voice broke my concentration.
+
+I jumped, minimizing the window.
+"Y-yes?"`;
+
+            document.getElementById('inputText').value = exampleText;
+            convertText();
+            showStatus('🎪 Example loaded! Click "Convert to HTML"', 'success');
+        }
+        
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status ' + type;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Initialize with example
+        window.onload = testExample;
+    </script>
+</body>
+</html>
